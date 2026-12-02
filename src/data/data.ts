@@ -4,7 +4,7 @@ export interface ApiDocumentationItem {
   id: string;
   title: string;
   description: string;
-  method: string;
+  method: ApiMethod;
   api_route: string;
   body_request: unknown;
   body_response: unknown;
@@ -946,34 +946,66 @@ export const apiData: ApiDocumentationItem[] = [
     method: "GET",
     role: "user",
 
-    note: "nothing",
+    note: "ببین اگه دقت کنی ارایه step رو نگاه کنی اونجا وصعیت هر استپ برای هر کاربر مشخصه داخل فیلد step_status.",
 
     body_request: {},
 
     body_response: {
       success: true,
 
-      messagge: [
-        {
-          id: 6,
-          title: "qweq22weqwe",
-          description:
-            "asfsadfsadfsadfsaمنتسیبمنتشسمینتبمنتیب کشمنستیبمنتشسکینبتنمستیبنتشسمنیبمسنیسشیبتdf",
-          image_ulr: "/uploads/931e4ddd-66f3-4335-9221-7374dc877625.webp",
-          is_published: "yes",
-          steps: [],
-          created_at: "2026-11-24T16:44:45.905Z",
-          updated_at: "2026-11-24T16:44:45.905Z",
-          deleted_at: null,
-        },
-      ],
+      message: {
+        id: 17,
+        title: "ali",
+        description: "آموزش TypeScript از مقدماتی تا پیشرفته",
+        image_ulr: "/uploads/a46663ac-22f7-4d3e-aa01-5bc65e87f2ed.webp",
+        is_published: "yes",
+        steps: [
+          {
+            id: 11,
+            step_title: "مقدمات TypeScript",
+            step_description: "آشنایی با TypeScript و تفاوت آن با JavaScript",
+            project_description: "ساخت اولین پروژه TypeScript",
+            rules_description: "تمرین و یادگیری مفاهیم پایه",
+            is_published: "yes",
+            links: [],
+            image: [],
+            Research: [],
+            Conference: [],
+            created_at: "2026-11-26T16:59:34.962Z",
+            updated_at: "2026-12-01T18:40:10.000Z",
+            deleted_at: null,
+            is_purchased: true,
+            step_status: "locked",
+          },
+          {
+            id: 12,
+            step_title: "انواع داده\u200cها",
+            step_description: "آشنایی با String، Number، Boolean و Array",
+            project_description: "ساخت یک سیستم مدیریت اطلاعات",
+            rules_description: "استفاده صحیح از Type و Interface",
+            is_published: "yes",
+            links: [],
+            image: [],
+            Research: [],
+            Conference: [],
+            created_at: "2026-11-26T16:59:34.987Z",
+            updated_at: "2026-12-01T19:05:30.501Z",
+            deleted_at: null,
+            is_purchased: true,
+            step_status: "active",
+          },
+        ],
+        created_at: "2026-11-26T16:59:34.943Z",
+        updated_at: "2026-12-02T17:12:15.000Z",
+        deleted_at: null,
+      },
     },
   },
   {
     id: "add_step_desk",
-    title: "اضافه کردن قدم به میز مطالعه ",
+    title: "فعال کردن استپ",
     description: "",
-    api_route: "/api/study_desk/create",
+    api_route: "/api/study_desk/add",
     method: "POST",
     role: "user",
 
@@ -1052,6 +1084,172 @@ export const apiData: ApiDocumentationItem[] = [
         updated_at: "2026-12-01T19:16:22.929Z",
         deleted_at: null,
       },
+    },
+  },
+  {
+    id: "add_project_step_user",
+    title: "اپلود کردن پروژه",
+    description: "",
+    api_route: "/api/study_desk/upload_file",
+    method: "POST",
+    role: "user",
+
+    note: "ببین ایدی کاربر باید رشته باشه و ایدی قدم و دوره باید عدد باشن ",
+
+    body_request: {
+      user_id: "46",
+      course_id: 17,
+      step_id: 11,
+      file: "file",
+    },
+
+    body_response: {
+      status: "success",
+
+      message: "پروژه با موفقیت آپلود شد",
+      data: {
+        id: "4",
+        studyDeskUser: {
+          id: "22",
+          projectRequired: true,
+          conferenceRequired: false,
+          price_paid: 0,
+          step_status: "active",
+          created_at: "2026-12-02T17:12:15.933Z",
+          updated_at: "2026-12-02T17:12:15.933Z",
+          deleted_at: null,
+        },
+        url: "/upload/archives/main robat.zip",
+        rating: null,
+        created_at: "2026-12-02T19:19:41.671Z",
+        updated_at: "2026-12-02T19:19:41.671Z",
+      },
+    },
+  },
+  {
+    id: "get_project_step_user",
+    title: "دریافت پروژه های یک قدم",
+    description: "",
+    api_route: "/api/study_desk/steps/projects",
+    method: "POST",
+    role: "user",
+
+    note: "ببین ایدی کاربر باید رشته باشه و ایدی قدم و دوره باید عدد باشن ",
+
+    body_request: {
+      user_id: "46",
+      course_id: 17,
+      step_id: 11,
+    },
+
+    body_response: {
+      status: "success",
+
+      message: "پروژه\u200cها با موفقیت دریافت شدند",
+      data: [
+        {
+          id: "1",
+          url: "/upload/archives/main robat.zip",
+          rating: null,
+          created_at: "2026-12-02T17:40:56.447Z",
+          updated_at: "2026-12-02T17:40:56.447Z",
+        },
+        {
+          id: "2",
+          url: "/upload/archives/main robat.zip",
+          rating: null,
+          created_at: "2026-12-02T17:41:05.376Z",
+          updated_at: "2026-12-02T17:41:05.376Z",
+        },
+        {
+          id: "3",
+          url: "/upload/archives/main robat.zip",
+          rating: null,
+          created_at: "2026-12-02T17:41:14.668Z",
+          updated_at: "2026-12-02T17:41:14.668Z",
+        },
+        {
+          id: "4",
+          url: "/upload/archives/main robat.zip",
+          rating: null,
+          created_at: "2026-12-02T19:19:41.671Z",
+          updated_at: "2026-12-02T19:19:41.671Z",
+        },
+      ],
+    },
+  },
+  {
+    id: "add_conference_step_user",
+    title: "اپلود کردن کنفرانس",
+    description: "",
+    api_route: "/api/study_desk/upload_conference",
+    method: "POST",
+    role: "user",
+
+    note: "ببین ایدی کاربر باید رشته باشه و ایدی قدم و دوره باید عدد باشن ",
+
+    body_request: {
+      user_id: "46",
+      course_id: 17,
+      step_id: 11,
+      audio: "file",
+    },
+
+    body_response: {
+      status: "success",
+
+      message: "کنفرانس با موفقیت ثبت شد",
+      data: {
+        id: "1",
+        studyDeskUser: {
+          id: "22",
+          projectRequired: true,
+          conferenceRequired: false,
+          price_paid: 0,
+          step_status: "active",
+          created_at: "2026-12-02T17:12:15.933Z",
+          updated_at: "2026-12-02T17:12:15.933Z",
+          deleted_at: null,
+        },
+        url: "/upload/audio/73fc4457-6f5d-4a4f-8b4d-840594d9ccc4.mp3",
+        rating: null,
+        created_at: "2026-12-02T19:24:16.908Z",
+        updated_at: "2026-12-02T19:24:16.908Z",
+      },
+    },
+  },
+   {
+    id: "get_conference_step_user",
+    title: "دریافت کنفرانس های یک قدم",
+    description: "",
+    api_route: "/api/study_desk/steps/conferences",
+    method: "POST",
+    role: "user",
+
+    note: "ببین ایدی کاربر باید رشته باشه و ایدی قدم و دوره باید عدد باشن ",
+
+    body_request: {
+      user_id: "46",
+      course_id: 17,
+      step_id: 11,
+     
+    },
+
+    body_response: {
+      status: "success",
+
+     
+  "message": "کنفرانس\u200cها با موفقیت دریافت شدند",
+  "data": [
+    {
+      "id": "1",
+      "url": "/upload/audio/73fc4457-6f5d-4a4f-8b4d-840594d9ccc4.mp3",
+      "rating": null,
+      "created_at": "2026-12-02T19:24:16.908Z",
+      "updated_at": "2026-12-02T19:24:16.908Z"
+    }
+  ]
+
     },
   },
 ];
