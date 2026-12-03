@@ -1285,7 +1285,8 @@ export const apiData: ApiDocumentationItem[] = [
   {
     id: "get_project_step_user",
     title: "دریافت پروژه های یک قدم",
-    description: "",
+   description:
+      "ببین نظرات ادمین ها داخل فیلد reviewsقرار میگیره و  اسم ادمین ها داخل فیلد nameAdmin قرار میگیره و ببین اگه ادمین ارشد یعنی بالاتر ادمین باشی داخل فیلد nameAdmin بجا اسم شماره گذاشته میشه اگه دقت کرده باشی داخل ارایه reviews ابجکت ها هم پیفام ادمین رو ثبت کرده هم نمره هارو ",
     api_route: "/api/study_desk/steps/projects",
     method: "POST",
     role: "user",
@@ -1306,36 +1307,66 @@ export const apiData: ApiDocumentationItem[] = [
         {
           id: "1",
           url: "/upload/archives/main robat.zip",
-          rating: null,
-          status: "pending",
-          adminMessage: null,
+          attachments: [
+            {
+              id: "4",
+              url: "/upload/18734118-3323-4c48-af77-c17d8d3dcc43.webp",
+              created_at: "2026-12-03T20:39:58.895Z",
+            }
+          ],
+          reviews: [
+        
+            {
+              id: "5",
+              nameAdmin: "09917891296",
+              rating: 1,
+              status: "approved",
+              adminMessage: "aslf;aslkdjf;asld",
+              created_at: "2026-12-03T20:46:14.791Z",
+              updated_at: "2026-12-03T20:46:14.791Z",
+            },
+          ],
           created_at: "2026-12-02T17:40:56.447Z",
           updated_at: "2026-12-02T17:40:56.447Z",
         },
         {
           id: "2",
           url: "/upload/archives/main robat.zip",
-          rating: null,
-          status: "pending",
-          adminMessage: null,
+          attachments: [],
+          reviews: [],
           created_at: "2026-12-02T17:41:05.376Z",
           updated_at: "2026-12-02T17:41:05.376Z",
         },
         {
           id: "3",
           url: "/upload/archives/main robat.zip",
-          rating: 1,
-          status: "approved",
-          adminMessage: "asdfasdf",
+          attachments: [
+            {
+              id: "3",
+              url: "/upload/f904a546-21fd-47fc-a533-8c114f7696fd.webp",
+              created_at: "2026-12-03T15:18:16.345Z",
+            },
+          ],
+          reviews: [],
           created_at: "2026-12-02T17:41:14.668Z",
           updated_at: "2026-12-03T15:18:16.000Z",
         },
         {
           id: "4",
           url: "/upload/archives/main robat.zip",
-          rating: 1,
-          status: "approved",
-          adminMessage: "asdfasdf",
+          attachments: [
+            {
+              id: "1",
+              url: "/upload/87cfb4fc-f26c-4801-98e4-fcb33bd45fff.webp",
+              created_at: "2026-12-03T14:14:35.194Z",
+            },
+            {
+              id: "2",
+              url: "/upload/9f06ed00-07f2-472b-9472-96930573102a.webp",
+              created_at: "2026-12-03T15:17:41.719Z",
+            },
+          ],
+          reviews: [],
           created_at: "2026-12-02T19:19:41.671Z",
           updated_at: "2026-12-03T15:17:41.000Z",
         },
@@ -1385,7 +1416,8 @@ export const apiData: ApiDocumentationItem[] = [
   {
     id: "get_conference_step_user",
     title: "دریافت کنفرانس های یک قدم",
-    description: "",
+    description:
+      "ببین نظرات ادمین ها داخل فیلد reviewsقرار میگیره و  اسم ادمین ها داخل فیلد nameAdmin قرار میگیره و ببین اگه ادمین ارشد یعنی بالاتر ادمین باشی داخل فیلد nameAdmin بجا اسم شماره گذاشته میشه اگه دقت کرده باشی داخل ارایه reviews ابجکت ها هم پیفام ادمین رو ثبت کرده هم نمره هارو ",
     api_route: "/api/study_desk/steps/conferences",
     method: "POST",
     role: "user",
@@ -1399,16 +1431,22 @@ export const apiData: ApiDocumentationItem[] = [
     },
 
     body_response: {
-      status: "success",
-
       message: "کنفرانس\u200cها با موفقیت دریافت شدند",
       data: [
         {
           id: "1",
           url: "/upload/audio/73fc4457-6f5d-4a4f-8b4d-840594d9ccc4.mp3",
-          rating: 2,
-          status: "needs-revision",
-          adminMessage: "کیفیت صدا پایین است.",
+          reviews: [
+            {
+              id: "1",
+              nameAdmin: "09917891296",
+              rating: 1,
+              status: "needs-revision",
+              adminMessage: "12",
+              created_at: "2026-12-03T21:20:07.489Z",
+              updated_at: "2026-12-03T21:20:07.489Z",
+            },
+          ],
           created_at: "2026-12-02T19:24:16.908Z",
           updated_at: "2026-12-03T14:46:09.000Z",
         },
