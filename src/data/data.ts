@@ -740,6 +740,173 @@ export const apiData: ApiDocumentationItem[] = [
       message: "course update successfully",
     },
   },
+  {
+    id: "get-project-step-user",
+    title: "دریافت پروژه های یک stepاز کاربر ",
+    description: "عشق مایی اقا ممد",
+    api_route: "/api/study_desk/admin/projects",
+    method: "GET",
+    role: "admin",
+
+    note: "nothing",
+
+    body_request: {},
+
+    body_response: {
+      success: true,
+
+      message: "Projects retrieved successfully",
+      data: [
+        {
+          user: {
+            id: "47",
+            name: "aiii1212",
+            phone: "09917891297",
+            role: "user",
+          },
+          id: "4",
+          url: "/upload/archives/main robat.zip",
+          rating: 2,
+          created_at: "2026-12-02T19:19:41.671Z",
+          status: "approved",
+        },
+        {
+          user: {
+            id: "47",
+            name: "aiii1212",
+            phone: "09917891297",
+            role: "user",
+          },
+          id: "3",
+          url: "/upload/archives/main robat.zip",
+          rating: null,
+          created_at: "2026-12-02T17:41:14.668Z",
+          status: "pending",
+        },
+      ],
+    },
+  },
+  {
+    id: "send-feedback-project-step-user",
+    title: "ارسال پیام و نمره دادن به کاربر ",
+    description: "عشق مایی اقا ممد",
+    api_route: "/api/study_desk/admin/projects/:projectId/review",
+    method: "POST",
+    role: "admin",
+
+    note: `
+
+    export enum ProjectStatus {
+  PENDING = "pending",
+  UNDER_REVIEW = "under-review",
+  NEEDS_REVISION = "needs-revision",
+  APPROVED = "approved",
+}
+    `,
+
+    body_request: {
+      rating: 5,
+      status: "approved",
+      adminMessage: "Great job! Your project has been approved.",
+      images: "file image",
+    },
+
+    body_response: {
+      success: true,
+
+      message: "Project reviewed successfully",
+      data: {
+        id: "3",
+        url: "/upload/archives/main robat.zip",
+        rating: 1,
+        status: "approved",
+        adminMessage: "asdfasdf",
+        attachments: [
+          {
+            id: "3",
+            url: "/upload/f904a546-21fd-47fc-a533-8c114f7696fd.webp",
+            created_at: "2026-12-03T15:18:16.345Z",
+          },
+        ],
+        created_at: "2026-12-02T17:41:14.668Z",
+        updated_at: "2026-12-03T15:18:16.000Z",
+      },
+    },
+  },
+  {
+    id: "get-conferences-user-step",
+    title: "دریافت کنفرانس های کاربر",
+    description: "عشق مایی اقا ممد",
+    api_route: "/api/study_desk/admin/conferences",
+    method: "GET",
+    role: "admin",
+
+    note: "",
+
+    body_request: {},
+
+    body_response: {
+      success: true,
+
+      message: "Conferences retrieved successfully",
+      data: [
+        {
+          user: {
+            id: "47",
+            name: "aiii1212",
+            phone: "09917891297",
+            role: "user",
+          },
+          id: "1",
+          url: "/upload/audio/73fc4457-6f5d-4a4f-8b4d-840594d9ccc4.mp3",
+          rating: 2,
+          status: "needs-revision",
+          adminMessage: "کیفیت صدا پایین است.",
+          created_at: "2026-12-02T19:24:16.908Z",
+        },
+      ],
+    },
+  },
+  {
+    id: "send-feedback-user-conferences",
+    title: "ارسال پیام و نمرده دادن به کاربر",
+    description: "عشق مایی اقا ممد",
+    api_route: "/api/study_desk/admin/conferences/:conferenceId/review",
+    method: "POST",
+    role: "admin",
+
+    note: `
+
+  export enum ConferenceStatus {
+  PENDING = "pending",
+  UNDER_REVIEW = "under-review",
+  NEEDS_REVISION = "needs-revision",
+  APPROVED = "approved",
+}
+
+    `,
+
+    body_request: {
+      rating: 2,
+      status: "needs-revision",
+      adminMessage: "کیفیت صدا پایین است.",
+    },
+
+    body_response: {
+      success: true,
+
+      message: "Conference reviewed successfully",
+      data: {
+        id: "1",
+        url: "/upload/audio/73fc4457-6f5d-4a4f-8b4d-840594d9ccc4.mp3",
+        rating: 2,
+        status: "needs-revision",
+        adminMessage: "کیفیت صدا پایین است.",
+        created_at: "2026-12-02T19:24:16.908Z",
+        updated_at: "2026-12-03T14:46:09.000Z",
+      },
+    },
+  },
   // users
   {
     id: "get-all-path",
@@ -963,19 +1130,8 @@ export const apiData: ApiDocumentationItem[] = [
           {
             id: 11,
             step_title: "مقدمات TypeScript",
-            step_description: "آشنایی با TypeScript و تفاوت آن با JavaScript",
-            project_description: "ساخت اولین پروژه TypeScript",
-            rules_description: "تمرین و یادگیری مفاهیم پایه",
-            is_published: "yes",
-            links: [],
-            image: [],
-            Research: [],
-            Conference: [],
-            created_at: "2026-11-26T16:59:34.962Z",
-            updated_at: "2026-12-01T18:40:10.000Z",
-            deleted_at: null,
-            is_purchased: true,
             step_status: "locked",
+            is_purchased: false,
           },
           {
             id: 12,
@@ -992,11 +1148,11 @@ export const apiData: ApiDocumentationItem[] = [
             updated_at: "2026-12-01T19:05:30.501Z",
             deleted_at: null,
             is_purchased: true,
-            step_status: "active",
+            step_status: "completed",
           },
         ],
         created_at: "2026-11-26T16:59:34.943Z",
-        updated_at: "2026-12-02T17:12:15.000Z",
+        updated_at: "2026-12-03T14:51:16.000Z",
         deleted_at: null,
       },
     },
@@ -1151,6 +1307,8 @@ export const apiData: ApiDocumentationItem[] = [
           id: "1",
           url: "/upload/archives/main robat.zip",
           rating: null,
+          status: "pending",
+          adminMessage: null,
           created_at: "2026-12-02T17:40:56.447Z",
           updated_at: "2026-12-02T17:40:56.447Z",
         },
@@ -1158,22 +1316,28 @@ export const apiData: ApiDocumentationItem[] = [
           id: "2",
           url: "/upload/archives/main robat.zip",
           rating: null,
+          status: "pending",
+          adminMessage: null,
           created_at: "2026-12-02T17:41:05.376Z",
           updated_at: "2026-12-02T17:41:05.376Z",
         },
         {
           id: "3",
           url: "/upload/archives/main robat.zip",
-          rating: null,
+          rating: 1,
+          status: "approved",
+          adminMessage: "asdfasdf",
           created_at: "2026-12-02T17:41:14.668Z",
-          updated_at: "2026-12-02T17:41:14.668Z",
+          updated_at: "2026-12-03T15:18:16.000Z",
         },
         {
           id: "4",
           url: "/upload/archives/main robat.zip",
-          rating: null,
+          rating: 1,
+          status: "approved",
+          adminMessage: "asdfasdf",
           created_at: "2026-12-02T19:19:41.671Z",
-          updated_at: "2026-12-02T19:19:41.671Z",
+          updated_at: "2026-12-03T15:17:41.000Z",
         },
       ],
     },
@@ -1218,7 +1382,7 @@ export const apiData: ApiDocumentationItem[] = [
       },
     },
   },
-   {
+  {
     id: "get_conference_step_user",
     title: "دریافت کنفرانس های یک قدم",
     description: "",
@@ -1232,24 +1396,23 @@ export const apiData: ApiDocumentationItem[] = [
       user_id: "46",
       course_id: 17,
       step_id: 11,
-     
     },
 
     body_response: {
       status: "success",
 
-     
-  "message": "کنفرانس\u200cها با موفقیت دریافت شدند",
-  "data": [
-    {
-      "id": "1",
-      "url": "/upload/audio/73fc4457-6f5d-4a4f-8b4d-840594d9ccc4.mp3",
-      "rating": null,
-      "created_at": "2026-12-02T19:24:16.908Z",
-      "updated_at": "2026-12-02T19:24:16.908Z"
-    }
-  ]
-
+      message: "کنفرانس\u200cها با موفقیت دریافت شدند",
+      data: [
+        {
+          id: "1",
+          url: "/upload/audio/73fc4457-6f5d-4a4f-8b4d-840594d9ccc4.mp3",
+          rating: 2,
+          status: "needs-revision",
+          adminMessage: "کیفیت صدا پایین است.",
+          created_at: "2026-12-02T19:24:16.908Z",
+          updated_at: "2026-12-03T14:46:09.000Z",
+        },
+      ],
     },
   },
 ];
