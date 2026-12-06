@@ -907,6 +907,139 @@ export const apiData: ApiDocumentationItem[] = [
       },
     },
   },
+
+  {
+    id: "createNotif",
+    title: "ایجاد اعلان ",
+    description: "حتما به ی  سر به گروه بک اند بزن ",
+    api_route: "/api/notification/admin/notifications",
+    method: "POST",
+    role: "admin",
+
+    note: "ببین موقعی که ادمین برتر میخواد یه نوتیف برای یه کابر خاص بفرسته یا برای چند کاربر منتخب بفرسته باید ایدی کاربر رو داخل فیلد audience_ids_user در قالب ارایه بهم ارسال کن و اگه ادمین برتر برا همه نوتیف ارسال کرد نیاز نیست این فیلد رو audience_ids_user برام بفرستی",
+
+    body_request: {
+      sender_name: "admin",
+      title: "تست اعلان",
+      content: [
+        {
+          type: "text",
+          value: "First paragraph",
+        },
+        {
+          type: "image",
+          url: "/uploads/notifications/image.webp",
+          alt: "Announcement image",
+        },
+        {
+          type: "text",
+          value: "Second paragraph",
+        },
+      ],
+      audience_type: "all OR user",
+      audience_ids_user: ["23"],
+    },
+
+    body_response: {
+      success: true,
+
+      message: "notification created successfully",
+    },
+  },
+  {
+    id: "getnotif",
+    title: "گرفتن اعلان ",
+    description: "",
+    api_route: "/api/notification/admin/notifications",
+    method: "GET",
+    role: "admin",
+
+    note: "ببین من نوتیف هارو در قالب ارایه بهت میدم و هر ابجکت فیلد user و audience_type رو داره اگه فیلد user ارایه داشت و فیلد audience_type هم برابر با user بود یعنی اینکه ادمین اون نوتیف رو برای اون اشخاص ارسال کرده اما اگه فیلد user خالی بود و فیلد audience_type برابر با all بود یعنی اون نوتیف برای همه ارسال شده است",
+
+    body_request: {},
+
+    body_response: {
+      success: true,
+
+      data: [
+        {
+          id: 29,
+          title: "اطلاعیه جدید",
+          audience_type: "user",
+          users: ["po333", "ابوالفضل یعقوبی"],
+        },
+        {
+          id: 30,
+          title: "اطلاعیه جدید",
+          audience_type: "all",
+          users: [],
+        },
+        {
+          id: 31,
+          title: "اطلاعیه جدید",
+          audience_type: "all",
+          users: [],
+        },
+      ],
+    },
+  },
+  {
+    id: "getnotifID",
+    title: "گرفتن اعلان با ایدی",
+    description: "",
+    api_route: "/api/notification/admin/notifications/:id",
+    method: "GET",
+    role: "admin",
+
+    note: "اگه داخل ابجکت data فیلد audience_type برابر با user باشد یعنی اون فیلد برای کاربر یا کاربران منتخب ارسال شده و اگه برابر با all باشد یعنی برای همه ارسال شده است",
+
+    body_request: {},
+
+    body_response: {
+      message: "notification  successfully",
+      data: {
+        id: 17,
+        sender_name: "Admin",
+        title: "اطلاعیه جدید",
+        content: [
+          {
+            type: "text",
+            value: "سلام! یک اطلاعیه جدید در کلیک یونیورسیتی منتشر شده است.",
+          },
+          {
+            type: "image",
+            url: "https://example.com/notification.webp",
+            alt: "تصویر اطلاعیه",
+          },
+          {
+            type: "text",
+            value: "سلام! یک اطلاعیه جدید در کلیک یونیورسیتی منتشر شده است.",
+          },
+        ],
+        audience_type: "user",
+        created_by: "3",
+        created_at: "2026-12-06T16:35:21.256Z",
+        deleted_at: null,
+      },
+    },
+  },
+  {
+    id: "deletenotifID",
+    title: "حذف کردن نوتیف با ایدی",
+    description: "",
+    api_route: "/api/notification/admin/notifications/:id",
+    method: "DELETE",
+    role: "admin",
+
+    note: "",
+
+    body_request: {},
+
+    body_response: {
+      message: "notification delete successfully",
+    },
+  },
+
   // users
   {
     id: "get-all-path",
@@ -1285,7 +1418,7 @@ export const apiData: ApiDocumentationItem[] = [
   {
     id: "get_project_step_user",
     title: "دریافت پروژه های یک قدم",
-   description:
+    description:
       "ببین نظرات ادمین ها داخل فیلد reviewsقرار میگیره و  اسم ادمین ها داخل فیلد nameAdmin قرار میگیره و ببین اگه ادمین ارشد یعنی بالاتر ادمین باشی داخل فیلد nameAdmin بجا اسم شماره گذاشته میشه اگه دقت کرده باشی داخل ارایه reviews ابجکت ها هم پیفام ادمین رو ثبت کرده هم نمره هارو ",
     api_route: "/api/study_desk/steps/projects",
     method: "POST",
@@ -1312,10 +1445,9 @@ export const apiData: ApiDocumentationItem[] = [
               id: "4",
               url: "/upload/18734118-3323-4c48-af77-c17d8d3dcc43.webp",
               created_at: "2026-12-03T20:39:58.895Z",
-            }
+            },
           ],
           reviews: [
-        
             {
               id: "5",
               nameAdmin: "09917891296",
@@ -1451,6 +1583,102 @@ export const apiData: ApiDocumentationItem[] = [
           updated_at: "2026-12-03T14:46:09.000Z",
         },
       ],
+    },
+  },
+  {
+    id: "getuserAllNotif",
+    title: "دریافت همه نوتیفیکیشن ها",
+    description: "",
+    api_route: "/api/notification/user/notifications",
+    method: "POST",
+    role: "user",
+
+    note: "ببین داخل فیلد notifications ارایه از ابجک ها بود یعنی اون نوتیف ها عمومی هستن اما اگه داخل فیلد user ارایه های از ابجکت بود یعنی اون نوتیف های خصوصی هستن که توسط ادمین ارسال شده",
+
+    body_request: {
+      user_id: "50",
+    },
+
+    body_response: {
+      data: {
+        notifications: [
+          {
+            id: 40,
+            type: "اطلاعیه جدید",
+            audience_type: "all",
+            is_read: false,
+          },
+          {
+            id: 40,
+            type: "اطلاعیه جدید",
+            audience_type: "all",
+            is_read: true,
+          },
+        ],
+        user: [
+          {
+            id: 27,
+            type: "اطلاعیه جدید",
+            audience_type: "user",
+            is_read: false,
+          },
+          {
+            id: 28,
+            type: "اطلاعیه جدید",
+            audience_type: "user",
+            is_read: true,
+          },
+          {
+            id: 29,
+            type: "اطلاعیه جدید",
+            audience_type: "user",
+            is_read: false,
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: "getuserAllNotifID",
+    title: "دریافت نوتیف با ایدی",
+    description: "",
+    api_route: "/api/notification/user/notifications/detial",
+    method: "POST",
+    role: "user",
+
+    note: "ببین اون فیلد id اشاره داره ایدی نوتیف ها و اینکه هر موقعی که هر نوتیف رو کاربر دید بصورت خودکار بازدیدش ثبت میشه فرقی نمیکنه اون نوتیف شخصی باشه یا عمومی همین",
+
+    body_request: {
+      user_id: "50",
+      id: "12",
+    },
+
+    body_response: {
+      message: "notification  successfully",
+      data: {
+        id: 16,
+        sender_name: "Admin",
+        title: "اطلاعیه جدید",
+        content: [
+          {
+            type: "text",
+            value: "سلام! یک اطلاعیه جدید در کلیک یونیورسیتی منتشر شده است.",
+          },
+          {
+            type: "image",
+            url: "https://example.com/notification.webp",
+            alt: "تصویر اطلاعیه",
+          },
+          {
+            type: "text",
+            value: "سلام! یک اطلاعیه جدید در کلیک یونیورسیتی منتشر شده است.",
+          },
+        ],
+        audience_type: "all",
+        created_by: "3",
+        created_at: "2026-12-06T16:31:19.159Z",
+        deleted_at: null,
+      },
     },
   },
 ];
