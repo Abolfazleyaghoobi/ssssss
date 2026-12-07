@@ -1039,6 +1039,72 @@ export const apiData: ApiDocumentationItem[] = [
       message: "notification delete successfully",
     },
   },
+  {
+    id: "updatenotifID",
+    title: "اپدیت کردن نوتیف",
+    description: "",
+    api_route: "/api/notification/admin/notifications/:notifID",
+    method: "PATCH",
+    role: "admin",
+
+    note: "",
+
+    body_request: {
+      id: 24,
+      sender_name: "Admin",
+      title: "اطلاعیه ali",
+      content: [
+        {
+          type: "text",
+          value: "سلام! یک اطلاعیه جدید در کلیک یونیورسیتی منتشر شده است.",
+        },
+        {
+          type: "text",
+          value: "سلام! یک اطلاعیه جدید در کلیک یونیورسیتی منتشر شده است.",
+        },
+        {
+          type: "text",
+          value: "سلام! یک اطلاعیه جدید در کلیک یونیورسیتی منتشر شده است.",
+        },
+        {
+          type: "text",
+          value: "سلام! یک اطلاعیه جدید در کلیک یونیورسیتی منتشر شده است.",
+        },
+      ],
+      audience_type: "user",
+    },
+
+    body_response: {
+      message: "notification update successfully",
+      data: {
+        id: 24,
+        sender_name: "Admin",
+        title: "اطلاعیه ali",
+        content: [
+          {
+            type: "text",
+            value: "سلام! یک اطلاعیه جدید در کلیک یونیورسیتی منتشر شده است.",
+          },
+          {
+            type: "text",
+            value: "سلام! یک اطلاعیه جدید در کلیک یونیورسیتی منتشر شده است.",
+          },
+          {
+            type: "text",
+            value: "سلام! یک اطلاعیه جدید در کلیک یونیورسیتی منتشر شده است.",
+          },
+          {
+            type: "text",
+            value: "سلام! یک اطلاعیه جدید در کلیک یونیورسیتی منتشر شده است.",
+          },
+        ],
+        audience_type: "user",
+        created_by: "3",
+        created_at: "2026-12-06T19:04:52.297Z",
+        deleted_at: null,
+      },
+    },
+  },
 
   // users
   {
