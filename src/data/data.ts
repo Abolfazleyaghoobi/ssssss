@@ -1747,4 +1747,98 @@ export const apiData: ApiDocumentationItem[] = [
       },
     },
   },
+  {
+    id: "getLeaderBoard",
+    title: "دریافت دیتای لیدر بورد ها ",
+    description:
+      "اگه به api نگاه کنی در اخر یه کویری هست به نام type,داخل اون تایپ باید امتیاز های بازه زمانی هفتگی ٬ماهانه ٬ و سالانه رو بزاری و دیتاشو بگیری همونطوری که میبینی من الان میخوام دیتای هفتگی رو ببینم ",
+    api_route: "/api/leaderboard?type=weekly",
+    method: "GET",
+    role: "user",
+
+    note: "امتیاز ها سر موقع ریست میشن نیاز به هیچی نیست و امتیاز های ۷ نفری که امتیاز خیلی داشته باشه نشون داده میشه ",
+
+    body_request: {},
+
+    body_response: {
+      success: true,
+      data: [
+        {
+          userId: "54",
+          username: "QAMBAR",
+          avatar: null,
+          displayName: "قمبر",
+          score: 2,
+        },
+        {
+          userId: "53",
+          username: "Abolfazle010",
+          avatar: null,
+          displayName: "ابوالفضل",
+          score: 1,
+        },
+      ],
+    },
+  },
+  {
+    id: "getAllusertop",
+    title: "دریافت کابران برتر بر حسب لول",
+    description: "فقط ۱۰ نفر اولی که بیشترین لول رو داشته باشه نشون داده میشن ",
+    api_route: "/api/global/top_user",
+    method: "GET",
+    role: "user",
+
+    note: "",
+
+    body_request: {},
+
+    body_response: {
+      success: true,
+      message: "Top user",
+      data: [
+        {
+          userId: "53",
+          username: "Abolfazle010",
+          displayName: "ابوالفضل",
+          avatar: null,
+          level: 6,
+        },
+        {
+          userId: "54",
+          username: "QAMBAR",
+          displayName: "قمبر",
+          avatar: null,
+          level: 2,
+        },
+        {
+          userId: "47",
+          username: "aiii1212",
+          displayName: "po333",
+          avatar: null,
+          level: 1,
+        },
+        {
+          userId: "50",
+          username: "Abolfazle22",
+          displayName: "ابوالفضل یعقوبی",
+          avatar: null,
+          level: 1,
+        },
+        {
+          userId: "51",
+          username: "Abolfazle12",
+          displayName: "aliali",
+          avatar: null,
+          level: 1,
+        },
+        {
+          userId: "52",
+          username: "azi0001002",
+          displayName: "ابوالفضل یعقوبی",
+          avatar: null,
+          level: 1,
+        },
+      ],
+    },
+  },
 ];
