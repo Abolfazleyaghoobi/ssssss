@@ -1752,7 +1752,7 @@ export const apiData: ApiDocumentationItem[] = [
     title: "دریافت دیتای لیدر بورد ها ",
     description:
       "اگه به api نگاه کنی در اخر یه کویری هست به نام type,داخل اون تایپ باید امتیاز های بازه زمانی هفتگی ٬ماهانه ٬ و سالانه رو بزاری و دیتاشو بگیری همونطوری که میبینی من الان میخوام دیتای هفتگی رو ببینم ",
-    api_route: "/api/leaderboard?type=weekly",
+    api_route: "/api/global/leaderboard?type=weekly&page=1",
     method: "GET",
     role: "user",
 
@@ -1784,7 +1784,7 @@ export const apiData: ApiDocumentationItem[] = [
     id: "getAllusertop",
     title: "دریافت کابران برتر بر حسب لول",
     description: "فقط ۱۰ نفر اولی که بیشترین لول رو داشته باشه نشون داده میشن ",
-    api_route: "/api/global/top_user",
+    api_route: "/api/global/top_user?page=1&limit=20",
     method: "GET",
     role: "user",
 
