@@ -149,7 +149,7 @@ export const apiData: ApiDocumentationItem[] = [
           project_description: "ساخت اولین پروژه TypeScript",
           rules_description: "تمرین و یادگیری مفاهیم پایه",
           is_published: "yes",
-          is_free:"no or yes",
+          is_free: "no or yes",
           links: [
             {
               link_title: "مستندات رسمی TypeScript",
@@ -1264,6 +1264,68 @@ export const apiData: ApiDocumentationItem[] = [
       data: "success",
     },
   },
+  {
+    id: "addCard",
+    title: "اضافه کردن شماره کارت ",
+    description: "",
+    api_route: "/api/card/create",
+    method: "POST",
+    role: "admin",
+
+    note: "",
+
+    body_request: {
+      name: "ali",
+      card_number: "6030701585268956",
+    },
+
+    body_response: {
+      data: "success",
+    },
+  },
+  {
+    id: "updateCard",
+    title: "اپدیت کردن کارت ",
+    description: "",
+    api_route: "/api/card/update/:id",
+    method: "PATCH",
+    role: "admin",
+
+    note: "فرقی نداره که کدومش رو ارسال میکنی",
+
+    body_request: {
+      name: "ali",
+      card_number: "6030701585268956",
+    },
+
+    body_response: {
+      data: "success",
+    },
+  },
+  {
+    id: "updateCard",
+    title: "اپدیت کردن کارت ",
+    description: "",
+    api_route: "/api/card",
+    method: "GET",
+    role: "admin",
+
+    note: "",
+
+    body_request: {},
+
+    body_response: {
+      data: [
+        {
+          id: "1",
+          name: "al00i",
+          card_number: "6037701585260877",
+          created_at: "2026-12-18T18:19:30.269Z",
+          updated_at: "2026-12-18T18:23:52.000Z",
+        },
+      ],
+    },
+  },
   // users
   {
     id: "get-all-path",
@@ -1517,7 +1579,8 @@ export const apiData: ApiDocumentationItem[] = [
   {
     id: "add_step_desk",
     title: "فعال کردن استپ",
-    description: "اگه بنده جواب رو نگاه کنی یه فیلدی هست به نام step_blance_green و داخلش مقدار کسر شده استپی که باهاش استپ رو فعال کرده ذخیره میشه ",
+    description:
+      "اگه بنده جواب رو نگاه کنی یه فیلدی هست به نام step_blance_green و داخلش مقدار کسر شده استپی که باهاش استپ رو فعال کرده ذخیره میشه ",
     api_route: "/api/study_desk/add?type=green&isFree=no",
     method: "POST",
     role: "user",
