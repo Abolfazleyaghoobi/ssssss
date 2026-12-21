@@ -1303,8 +1303,8 @@ export const apiData: ApiDocumentationItem[] = [
     },
   },
   {
-    id: "updateCard",
-    title: "اپدیت کردن کارت ",
+    id: "getAll",
+    title: "گرفتن کارت ها ",
     description: "",
     api_route: "/api/card",
     method: "GET",
