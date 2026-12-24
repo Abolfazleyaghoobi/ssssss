@@ -1305,7 +1305,7 @@ export const apiData: ApiDocumentationItem[] = [
   {
     id: "getAll",
     title: "گرفتن کارت ها ",
-    description: "",
+    description: "ه",
     api_route: "/api/card",
     method: "GET",
     role: "admin",
@@ -1322,6 +1322,281 @@ export const apiData: ApiDocumentationItem[] = [
           card_number: "6037701585260877",
           created_at: "2026-12-18T18:19:30.269Z",
           updated_at: "2026-12-18T18:23:52.000Z",
+        },
+      ],
+    },
+  },
+  {
+    id: "createpermissionIds",
+    title: "ایجاد دسترسی ها ",
+    description: "ه",
+    api_route: "/api/permissions/create",
+    method: "POST",
+    role: "admin",
+
+    note: "",
+
+    body_request: {
+      name: "createCourse",
+    },
+
+    body_response: {
+      message: "دسترسی با موفقیت ایجاد شد",
+      data: {
+        id: "3",
+        name: "createCourse",
+        createdAt: "2026-12-24T19:34:22.717Z",
+        updatedAt: "2026-12-24T19:34:22.717Z",
+      },
+    },
+  },
+  {
+    id: "updatepermissionIds",
+    title: "اپدیت دسترسی ها ",
+    description: "ه",
+    api_route: "/api/permissions/update/:id",
+    method: "PATCH",
+    role: "admin",
+
+    note: "",
+
+    body_request: {
+      name: "createCourse",
+    },
+
+    body_response: {
+      message: "دسترسی با موفقیت اپدیت شد",
+      data: {
+        id: "3",
+        name: "createCourse",
+        createdAt: "2026-12-24T19:34:22.717Z",
+        updatedAt: "2026-12-24T19:34:22.717Z",
+      },
+    },
+  },
+  {
+    id: "deletepermissionIds",
+    title: "حذف دسترسی ها ",
+    description: "ه",
+    api_route: "/api/permissions/delete/:id",
+    method: "DELETE",
+    role: "admin",
+
+    note: "",
+
+    body_request: {},
+
+    body_response: {},
+  },
+  {
+    id: "getAllpermissionIds",
+    title: "دریافت تمام دسترسی ها ",
+    description: "ه",
+    api_route: "/api/permissions/getAll",
+    method: "GET",
+    role: "admin",
+
+    note: "",
+
+    body_request: {},
+
+    body_response: {
+      message: "لیست دسترسی\u200cها",
+      data: [
+        {
+          id: "3",
+          name: "23s1",
+          createdAt: "2026-12-24T19:34:22.717Z",
+          updatedAt: "2026-12-24T19:34:22.717Z",
+        },
+        {
+          id: "2",
+          name: "23s",
+          createdAt: "2026-12-24T19:25:56.477Z",
+          updatedAt: "2026-12-24T19:25:56.477Z",
+        },
+        {
+          id: "1",
+          name: "ali",
+          createdAt: "2026-12-24T19:25:31.041Z",
+          updatedAt: "2026-12-24T19:25:31.041Z",
+        },
+      ],
+    },
+  },
+  {
+    id: "createRoll",
+    title: "ایجاد نقش",
+    description: "ه",
+    api_route: "/api/roles/create",
+    method: "POST",
+    role: "admin",
+
+    note: "",
+
+    body_request: {
+      name: "ali",
+      color: "#ff1245",
+      permissionIds: ["1", "3", "5"],
+    },
+
+    body_response: {
+      message: "رول با موفقیت ایجاد شد",
+      data: {
+        id: "2",
+        name: "ali",
+        color: "#ff1245",
+        permissions: [
+          {
+            id: "1",
+            name: "ali",
+            createdAt: "2026-12-24T19:25:31.041Z",
+            updatedAt: "2026-12-24T19:25:31.041Z",
+          },
+          {
+            id: "3",
+            name: "23s1",
+            createdAt: "2026-12-24T19:34:22.717Z",
+            updatedAt: "2026-12-24T19:34:22.717Z",
+          },
+        ],
+        createdAt: "2026-12-24T19:41:58.299Z",
+        updatedAt: "2026-12-24T19:41:58.299Z",
+      },
+    },
+  },
+  {
+    id: "updateRoll",
+    title: "اپدیت نقش",
+    description: "ه",
+    api_route: "/api/roles/update/:id",
+    method: "PATCH",
+    role: "admin",
+
+    note: "",
+
+    body_request: {
+      name: "ali",
+      color: "#ff1245",
+      permissionIds: ["1", "3", "5"],
+    },
+
+    body_response: {
+      message: "رول با موفقیت اپدیت شد",
+      data: {
+        id: "2",
+        name: "ali",
+        color: "#ff1245",
+        permissions: [
+          {
+            id: "1",
+            name: "ali",
+            createdAt: "2026-12-24T19:25:31.041Z",
+            updatedAt: "2026-12-24T19:25:31.041Z",
+          },
+          {
+            id: "3",
+            name: "23s1",
+            createdAt: "2026-12-24T19:34:22.717Z",
+            updatedAt: "2026-12-24T19:34:22.717Z",
+          },
+        ],
+        createdAt: "2026-12-24T19:41:58.299Z",
+        updatedAt: "2026-12-24T19:41:58.299Z",
+      },
+    },
+  },
+  {
+    id: "deleteRoll",
+    title: "حذف نقش",
+    description: "ه",
+    api_route: "/api/roles/delete/:id",
+    method: "DELETE",
+    role: "admin",
+
+    note: "",
+
+    body_request: {},
+
+    body_response: {},
+  },
+  {
+    id: "updatePermissionsRoll",
+    title: "اپدیت کردن دسترسی های یک نقش",
+    description: "ه",
+    api_route: "/api/roles/:id/permissions",
+    method: "POST",
+    role: "admin",
+
+    note: "",
+
+    body_request: {
+      permissionIds: ["1"],
+    },
+
+    body_response: {
+      message: "دسترسی\u200cها با موفقیت به رول اختصاص داده شدند",
+      data: {
+        id: "2",
+        name: "ali",
+        color: "#ff1245",
+        permissions: [
+          {
+            id: "1",
+            name: "ali",
+            createdAt: "2026-12-24T19:25:31.041Z",
+            updatedAt: "2026-12-24T19:25:31.041Z",
+          },
+        ],
+        createdAt: "2026-12-24T19:41:58.299Z",
+        updatedAt: "2026-12-24T19:41:58.299Z",
+      },
+    },
+  },
+  {
+    id: "GelAllRoll",
+    title: "دریافت تمام نقش ها",
+    description: "ه",
+    api_route: "/api/roles/getAll",
+    method: "GET",
+    role: "admin",
+
+    note: "",
+
+    body_request: {},
+
+    body_response: {
+      message: "لیست رول\u200cها",
+      data: [
+        {
+          id: "2",
+          name: "ali",
+          color: "#ff1245",
+          permissions: [
+            {
+              id: "1",
+              name: "ali",
+              createdAt: "2026-12-24T19:25:31.041Z",
+              updatedAt: "2026-12-24T19:25:31.041Z",
+            },
+          ],
+          createdAt: "2026-12-24T19:41:58.299Z",
+          updatedAt: "2026-12-24T19:41:58.299Z",
+        },
+        {
+          id: "1",
+          name: "23s",
+          color: null,
+          permissions: [
+            {
+              id: "1",
+              name: "ali",
+              createdAt: "2026-12-24T19:25:31.041Z",
+              updatedAt: "2026-12-24T19:25:31.041Z",
+            },
+          ],
+          createdAt: "2026-12-24T19:27:29.718Z",
+          updatedAt: "2026-12-24T19:27:29.718Z",
         },
       ],
     },
