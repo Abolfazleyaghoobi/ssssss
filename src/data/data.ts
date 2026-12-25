@@ -2666,11 +2666,23 @@ export const apiData: ApiDocumentationItem[] = [
     body_request: {},
 
     body_response: {
-      
-        "message": "لیست منتور ها",
-        "result": []
-      
+      message: "لیست منتور ها",
+      result: [],
     },
+  },
+  {
+    id: "logoutAdmin",
+    title: "خارج شدن ادمین ",
+    description: "ه",
+    api_route: "/api/admin/auth/logout",
+    method: "POST",
+    role: "admin",
+
+    note: "",
+
+    body_request: {},
+
+    body_response: {},
   },
   // users
   {
